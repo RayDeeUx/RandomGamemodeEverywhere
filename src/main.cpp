@@ -124,7 +124,7 @@ $on_game(Loaded) {
 		constexpr auto category = "RandomGamemodeEverywhere";
 
 		auto const enabledOption = OptionV2(
-			"enabled"_spr, "Enable", "Enables the RandomGamemodeEverywhere mod.",
+			"enabled"_spr, "Enable Gamemode Randomization", "Enables the RandomGamemodeEverywhere mod.",
 			category, SillyTier::High, enabled
 		);
 
@@ -135,12 +135,12 @@ $on_game(Loaded) {
 
 		auto const dontEnableInEditorOption = OptionV2(
 			"dontEnableInEditor"_spr, "Don't Enable in Editor", "Don't randomize gamemodes in the level editor.",
-			category, SillyTier::Low, dontEnableInEditor
+			category, SillyTier::Medium, dontEnableInEditor
 		);
 
 		auto const randomizePlayerSizeOption = OptionV2(
 			"randomizePlayerSize"_spr, "Randomize Player Size", "Randomize player size when randomizing gamemodes.",
-			category, SillyTier::High, randomizePlayerSize
+			category, SillyTier::Medium, randomizePlayerSize
 		);
 
 		auto const randomizePlayerMirrorOption = OptionV2(
