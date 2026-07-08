@@ -299,16 +299,16 @@ $on_game(Loaded) {
 	);
 
 	OptionsAPI::addMidLevelSetting<bool>(
-		"Randomize Player Gravity", "randomizePlayerMirror"_spr,
-		[](GJBaseGameLayer*) { Mod::get()->setSettingValue<bool>("randomizePlayerMirror", !randomizePlayerMirror); },
-		[](GJBaseGameLayer*) { return randomizePlayerMirror; },
+		"Randomize Player Gravity", "randomizePlayerGravity"_spr,
+		[](GJBaseGameLayer*) { Mod::get()->setSettingValue<bool>("randomizePlayerGravity", !randomizePlayerGravity); },
+		[](GJBaseGameLayer*) { return randomizePlayerGravity; },
 		"<cl>(From RandomGamemodeEverywhere)</c>\nRandomize player gravity when randomizing gamemodes."
 	);
 
 	OptionsAPI::addMidLevelSetting<bool>(
-		"Randomize Player Mirror", "randomizePlayerGravity"_spr,
-		[](GJBaseGameLayer*) { Mod::get()->setSettingValue<bool>("randomizePlayerGravity", !randomizePlayerGravity); },
-		[](GJBaseGameLayer*) { return randomizePlayerGravity; },
+		"Randomize Player Mirror", "randomizePlayerMirror"_spr,
+		[](GJBaseGameLayer*) { Mod::get()->setSettingValue<bool>("randomizePlayerMirror", !randomizePlayerMirror); },
+		[](GJBaseGameLayer*) { return randomizePlayerMirror; },
 		"<cl>(From RandomGamemodeEverywhere)</c>\nRandomize player mirror when randomizing gamemodes."
 	);
 
