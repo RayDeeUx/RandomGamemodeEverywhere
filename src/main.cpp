@@ -125,14 +125,14 @@ $on_game(Loaded) {
 			category, SillyTier::Medium, dontRandomizePlayerTwoWhenEnteringDual
 		);
 
-		horrible::listenForHorribleOptionChanges("enabled"_spr, [](HorribleOptionSave data) { if (enabled != data.enabled) Mod::get()->setSettingValue<bool>(enabled, data.enabled); });
-		horrible::listenForHorribleOptionChanges("forceFreeMode"_spr, [](HorribleOptionSave data) { if (forceFreeMode != data.enabled) Mod::get()->setSettingValue<bool>(forceFreeMode, data.enabled); });
-		horrible::listenForHorribleOptionChanges("dontEnableInEditor"_spr, [](HorribleOptionSave data) { if (dontEnableInEditor != data.enabled) Mod::get()->setSettingValue<bool>(dontEnableInEditor, data.enabled); });
-		horrible::listenForHorribleOptionChanges("randomizePlayerSize"_spr, [](HorribleOptionSave data) { if (randomizePlayerSize != data.enabled) Mod::get()->setSettingValue<bool>(randomizePlayerSize, data.enabled); });
-		horrible::listenForHorribleOptionChanges("randomizePlayerMirror"_spr, [](HorribleOptionSave data) { if (randomizePlayerMirror != data.enabled) Mod::get()->setSettingValue<bool>(randomizePlayerMirror, data.enabled); });
-		horrible::listenForHorribleOptionChanges("randomizePlayerGravity"_spr, [](HorribleOptionSave data) { if (randomizePlayerGravity != data.enabled) Mod::get()->setSettingValue<bool>(randomizePlayerGravity, data.enabled); });
-		horrible::listenForHorribleOptionChanges("dontRandomizeInitialGamemode"_spr, [](HorribleOptionSave data) { if (dontRandomizeInitialGamemode != data.enabled) Mod::get()->setSettingValue<bool>(dontRandomizeInitialGamemode, data.enabled); });
-		horrible::listenForHorribleOptionChanges("dontRandomizePlayerTwoWhenEnteringDual"_spr, [](HorribleOptionSave data) { if (dontRandomizePlayerTwoWhenEnteringDual != data.enabled) Mod::get()->setSettingValue<bool>(dontRandomizePlayerTwoWhenEnteringDual, data.enabled); });
+		horrible::listenForHorribleOptionChanges("enabled"_spr, [](HorribleOptionSave data) { if (enabled != data.enabled) Mod::get()->setSettingValue<bool>("enabled", data.enabled); });
+		horrible::listenForHorribleOptionChanges("forceFreeMode"_spr, [](HorribleOptionSave data) { if (forceFreeMode != data.enabled) Mod::get()->setSettingValue<bool>("forceFreeMode", data.enabled); });
+		horrible::listenForHorribleOptionChanges("dontEnableInEditor"_spr, [](HorribleOptionSave data) { if (dontEnableInEditor != data.enabled) Mod::get()->setSettingValue<bool>("dontEnableInEditor", data.enabled); });
+		horrible::listenForHorribleOptionChanges("randomizePlayerSize"_spr, [](HorribleOptionSave data) { if (randomizePlayerSize != data.enabled) Mod::get()->setSettingValue<bool>("randomizePlayerSize", data.enabled); });
+		horrible::listenForHorribleOptionChanges("randomizePlayerMirror"_spr, [](HorribleOptionSave data) { if (randomizePlayerMirror != data.enabled) Mod::get()->setSettingValue<bool>("randomizePlayerMirror", data.enabled); });
+		horrible::listenForHorribleOptionChanges("randomizePlayerGravity"_spr, [](HorribleOptionSave data) { if (randomizePlayerGravity != data.enabled) Mod::get()->setSettingValue<bool>("randomizePlayerGravity", data.enabled); });
+		horrible::listenForHorribleOptionChanges("dontRandomizeInitialGamemode"_spr, [](HorribleOptionSave data) { if (dontRandomizeInitialGamemode != data.enabled) Mod::get()->setSettingValue<bool>("dontRandomizeInitialGamemode", data.enabled); });
+		horrible::listenForHorribleOptionChanges("dontRandomizePlayerTwoWhenEnteringDual"_spr, [](HorribleOptionSave data) { if (dontRandomizePlayerTwoWhenEnteringDual != data.enabled) Mod::get()->setSettingValue<bool>("dontRandomizePlayerTwoWhenEnteringDual", data.enabled); });
 
 		OptionManagerV2::registerOption(enabledOption);
 		OptionManagerV2::registerOption(forceFreeModeOption);
@@ -202,57 +202,57 @@ $on_game(Loaded) {
 
 	OptionsAPI::addMidLevelSetting<bool>(
 		"Enabled", "enabled"_spr,
-		[](GJGameLevel*) { Mod::get()->setSettingValue<bool>("enabled", !enabled); },
-		[](GJGameLevel*) { return enabled; },
+		[](GJBaseGameLayer*) { Mod::get()->setSettingValue<bool>("enabled", !enabled); },
+		[](GJBaseGameLayer*) { return enabled; },
 		"<cl>(From RandomGamemodeEverywhere)</c>\nEnables the RandomGamemodeEverywhere mod."
 	);
 
 	OptionsAPI::addMidLevelSetting<bool>(
 		"Force Free Mode", "forceFreeMode"_spr,
-		[](GJGameLevel*) { Mod::get()->setSettingValue<bool>("forceFreeMode", !forceFreeMode); },
-		[](GJGameLevel*) { return forceFreeMode; },
+		[](GJBaseGameLayer*) { Mod::get()->setSettingValue<bool>("forceFreeMode", !forceFreeMode); },
+		[](GJBaseGameLayer*) { return forceFreeMode; },
 		"<cl>(From RandomGamemodeEverywhere)</c>\nForce Free Mode when randomizing gamemodes."
 	);
 
 	OptionsAPI::addMidLevelSetting<bool>(
 		"Don't Enable in Editor", "dontEnableInEditor"_spr,
-		[](GJGameLevel*) { Mod::get()->setSettingValue<bool>("dontEnableInEditor", !dontEnableInEditor); },
-		[](GJGameLevel*) { return dontEnableInEditor; },
+		[](GJBaseGameLayer*) { Mod::get()->setSettingValue<bool>("dontEnableInEditor", !dontEnableInEditor); },
+		[](GJBaseGameLayer*) { return dontEnableInEditor; },
 		"<cl>(From RandomGamemodeEverywhere)</c>\nDon't randomize gamemodes in the level editor."
 	);
 
 	OptionsAPI::addMidLevelSetting<bool>(
 		"Randomize Player Size", "randomizePlayerSize"_spr,
-		[](GJGameLevel*) { Mod::get()->setSettingValue<bool>("randomizePlayerSize", !randomizePlayerSize); },
-		[](GJGameLevel*) { return randomizePlayerSize; },
+		[](GJBaseGameLayer*) { Mod::get()->setSettingValue<bool>("randomizePlayerSize", !randomizePlayerSize); },
+		[](GJBaseGameLayer*) { return randomizePlayerSize; },
 		"<cl>(From RandomGamemodeEverywhere)</c>\nRandomize player size when randomizing gamemodes."
 	);
 
 	OptionsAPI::addMidLevelSetting<bool>(
 		"Randomize Player Gravity", "randomizePlayerMirror"_spr,
-		[](GJGameLevel*) { Mod::get()->setSettingValue<bool>("randomizePlayerMirror", !randomizePlayerMirror); },
-		[](GJGameLevel*) { return randomizePlayerMirror; },
+		[](GJBaseGameLayer*) { Mod::get()->setSettingValue<bool>("randomizePlayerMirror", !randomizePlayerMirror); },
+		[](GJBaseGameLayer*) { return randomizePlayerMirror; },
 		"<cl>(From RandomGamemodeEverywhere)</c>\nRandomize player gravity when randomizing gamemodes."
 	);
 
 	OptionsAPI::addMidLevelSetting<bool>(
 		"Randomize Player Mirror", "randomizePlayerGravity"_spr,
-		[](GJGameLevel*) { Mod::get()->setSettingValue<bool>("randomizePlayerGravity", !randomizePlayerGravity); },
-		[](GJGameLevel*) { return randomizePlayerGravity; },
+		[](GJBaseGameLayer*) { Mod::get()->setSettingValue<bool>("randomizePlayerGravity", !randomizePlayerGravity); },
+		[](GJBaseGameLayer*) { return randomizePlayerGravity; },
 		"<cl>(From RandomGamemodeEverywhere)</c>\nRandomize player mirror when randomizing gamemodes."
 	);
 
 	OptionsAPI::addMidLevelSetting<bool>(
 		"Don't Randomize Initial Gamemode", "dontRandomizeInitialGamemode"_spr,
-		[](GJGameLevel*) { Mod::get()->setSettingValue<bool>("dontRandomizeInitialGamemode", !dontRandomizeInitialGamemode); },
-		[](GJGameLevel*) { return dontRandomizeInitialGamemode; },
+		[](GJBaseGameLayer*) { Mod::get()->setSettingValue<bool>("dontRandomizeInitialGamemode", !dontRandomizeInitialGamemode); },
+		[](GJBaseGameLayer*) { return dontRandomizeInitialGamemode; },
 		"<cl>(From RandomGamemodeEverywhere)</c>\nDon't randomize the level's initial gamemode."
 	);
 
 	OptionsAPI::addMidLevelSetting<bool>(
 		"Don't Randomize Player Two When Entering Dual", "dontRandomizePlayerTwoWhenEnteringDual"_spr,
-		[](GJGameLevel*) { Mod::get()->setSettingValue<bool>("dontRandomizePlayerTwoWhenEnteringDual", !dontRandomizePlayerTwoWhenEnteringDual); },
-		[](GJGameLevel*) { return dontRandomizePlayerTwoWhenEnteringDual; },
+		[](GJBaseGameLayer*) { Mod::get()->setSettingValue<bool>("dontRandomizePlayerTwoWhenEnteringDual", !dontRandomizePlayerTwoWhenEnteringDual); },
+		[](GJBaseGameLayer*) { return dontRandomizePlayerTwoWhenEnteringDual; },
 		"<cl>(From RandomGamemodeEverywhere)</c>\nDon't randomize the gamemode of Player Two when entering a dual portal."
 	);
 
