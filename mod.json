@@ -8,7 +8,7 @@
 	},
 	"id": "raydeeux.randomgamemodeeverywhere",
 	"name": "RandomGamemodeEverywhere",
-	"version": "v0.0.1-beta.3",
+	"version": "v0.0.1-beta.4",
 	"repository": "https://github.com/RayDeeUx/RandomGamemodeEverywhere/tree/v5",
 	"developers": ["RayDeeUx", "TheBearodactyl"],
 	"description": "Randomize gamemodes everywhere! Based on gimmicks pioneered by GD Quasar and popularized by KUKAA.",
@@ -57,6 +57,20 @@
 	"tags": [
 		"cheat", "joke"
 	],
+    "dependencies": {
+		"eclipse.eclipse-menu": {
+			"version": ">=1.8.1",
+			"required": false
+		},
+		"ninxout.options_api": {
+			"version": ">=1.0.4",
+			"required": false
+		},
+        "cubicstudios.horriblemenu": {
+            "version": ">=1.1.0",
+            "required": false
+        }
+    },
 	"issues": {
 		"url": "https://discord.com/channels/911701438269386882/1205523212444639292",
 		"info": "Ping me <cl>(@erymanthus)</c> in the Geode SDK Discord server's <cl>#help</c> channel if you need help. <cr>DMs are NOT accepted.</c>"
