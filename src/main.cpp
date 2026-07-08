@@ -258,14 +258,14 @@ $on_game(Loaded) {
 
 	Loader::get()->queueInMainThread([]() {
 		auto tab = MenuTab::find("RandomGamemodeEverywhere");
-		createToggleSettingInTabForEclipse("enabled", tab, "Enables the RandomGamemodeEverywhere mod.",);
-		createToggleSettingInTabForEclipse("forceFreeMode", tab, "Force Free Mode when randomizing gamemodes.",);
-		createToggleSettingInTabForEclipse("dontEnableInEditor", tab, "Don't randomize gamemodes in the level editor.",);
-		createToggleSettingInTabForEclipse("randomizePlayerSize", tab, "Randomize player size when randomizing gamemodes.",);
-		createToggleSettingInTabForEclipse("randomizePlayerMirror", tab, "Randomize player gravity when randomizing gamemodes.",);
-		createToggleSettingInTabForEclipse("randomizePlayerGravity", tab, "Randomize player mirror when randomizing gamemodes.",);
-		createToggleSettingInTabForEclipse("dontRandomizeInitialGamemode", tab, "Don't randomize the level's initial gamemode.",);
-		createToggleSettingInTabForEclipse("dontRandomizePlayerTwoWhenEnteringDual", tab, "Don't randomize the gamemode of Player Two when entering a dual portal.",);
+		createToggleSettingInTabForEclipse("enabled", tab, "Enables the RandomGamemodeEverywhere mod.");
+		createToggleSettingInTabForEclipse("forceFreeMode", tab, "Force Free Mode when randomizing gamemodes.");
+		createToggleSettingInTabForEclipse("dontEnableInEditor", tab, "Don't randomize gamemodes in the level editor.");
+		createToggleSettingInTabForEclipse("randomizePlayerSize", tab, "Randomize player size when randomizing gamemodes.");
+		createToggleSettingInTabForEclipse("randomizePlayerMirror", tab, "Randomize player gravity when randomizing gamemodes.");
+		createToggleSettingInTabForEclipse("randomizePlayerGravity", tab, "Randomize player mirror when randomizing gamemodes.");
+		createToggleSettingInTabForEclipse("dontRandomizeInitialGamemode", tab, "Don't randomize the level's initial gamemode.");
+		createToggleSettingInTabForEclipse("dontRandomizePlayerTwoWhenEnteringDual", tab, "Don't randomize the gamemode of Player Two when entering a dual portal.");
 	});
 }
 
