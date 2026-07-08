@@ -5,9 +5,7 @@
 
 #define ECLIPSE_MODULES_HPP
 #include <eclipse.eclipse-menu/include/eclipse.hpp>
-
 #include <ninxout.options_api/include/API.hpp>
-
 #include <horrible/OptionalAPI.hpp>
 
 using namespace geode::prelude;
