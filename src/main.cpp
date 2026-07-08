@@ -50,15 +50,13 @@ void createToggleSettingInTabForEclipse(const char* settingID, MenuTab& tab, con
 	auto setting = Mod::get()->getSetting(settingID);
 
 	tab.addToggle(Mod::get()->expandSpriteName(settingID).data(), setting->getDisplayName(), [settingID](bool booleanSettingValue) {
+		if (Mod::get()->getSettingValue<bool>(settingID) == booleanSettingValue) return;
 		Mod::get()->setSettingValue<bool>(settingID, booleanSettingValue);
 		eclipse::config::set<bool>(Mod::get()->expandSpriteName(settingID).data(), booleanSettingValue);
+		OptionManagerV2::toggleOption(fmt::format("{}"_spr, settingID), booleanSettingValue);
 	}).setDescription(description);
 
 	eclipse::config::set<bool>(Mod::get()->expandSpriteName(settingID).data(), Mod::get()->getSettingValue<bool>(settingID));
-
-	listenForSettingChanges<bool>(settingID, [settingID](bool boolValue) {
-		eclipse::config::set<bool>(Mod::get()->expandSpriteName(settingID).data(), Mod::get()->getSettingValue<bool>(settingID));
-	});
 }
 
 $on_mod(Loaded) { Mod::get()->setLoggingEnabled(false); }
@@ -73,14 +71,54 @@ $on_game(Loaded) {
 	dontRandomizeInitialGamemode = Mod::get()->getSettingValue<bool>("dontRandomizeInitialGamemode");
 	dontRandomizePlayerTwoWhenEnteringDual = Mod::get()->getSettingValue<bool>("dontRandomizePlayerTwoWhenEnteringDual");
 
-	listenForSettingChanges<bool>("enabled", [](const bool v) { if (enabled != v) enabled = v; });
-	listenForSettingChanges<bool>("forceFreeMode", [](const bool v) { if (forceFreeMode != v) forceFreeMode = v; });
-	listenForSettingChanges<bool>("dontEnableInEditor", [](const bool v) { if (dontEnableInEditor != v) dontEnableInEditor = v; });
-	listenForSettingChanges<bool>("randomizePlayerSize", [](const bool v) { if (randomizePlayerSize != v) randomizePlayerSize = v; });
-	listenForSettingChanges<bool>("randomizePlayerMirror", [](const bool v) { if (randomizePlayerMirror != v) randomizePlayerMirror = v; });
-	listenForSettingChanges<bool>("randomizePlayerGravity", [](const bool v) { if (randomizePlayerGravity != v) randomizePlayerGravity = v; });
-	listenForSettingChanges<bool>("dontRandomizeInitialGamemode", [](const bool v) { if (dontRandomizeInitialGamemode != v) dontRandomizeInitialGamemode = v; });
-	listenForSettingChanges<bool>("dontRandomizePlayerTwoWhenEnteringDual", [](const bool v) { if (dontRandomizePlayerTwoWhenEnteringDual != v) dontRandomizePlayerTwoWhenEnteringDual = v; });
+	listenForSettingChanges<bool>("enabled", [](const bool v) {
+		if (enabled == v) return;
+		enabled = v;
+		eclipse::config::set<bool>(fmt::format("{}"_spr, "enabled"), v);
+		OptionManagerV2::toggleOption(fmt::format("{}"_spr, "enabled"), v);
+	});
+	listenForSettingChanges<bool>("forceFreeMode", [](const bool v) {
+		if (forceFreeMode == v) return;
+		forceFreeMode = v;
+		eclipse::config::set<bool>(fmt::format("{}"_spr, "forceFreeMode"), v);
+		OptionManagerV2::toggleOption(fmt::format("{}"_spr, "forceFreeMode"), v);
+	});
+	listenForSettingChanges<bool>("dontEnableInEditor", [](const bool v) {
+		if (dontEnableInEditor == v) return;
+		dontEnableInEditor = v;
+		eclipse::config::set<bool>(fmt::format("{}"_spr, "dontEnableInEditor"), v);
+		OptionManagerV2::toggleOption(fmt::format("{}"_spr, "dontEnableInEditor"), v);
+	});
+	listenForSettingChanges<bool>("randomizePlayerSize", [](const bool v) {
+		if (randomizePlayerSize == v) return;
+		randomizePlayerSize = v;
+		eclipse::config::set<bool>(fmt::format("{}"_spr, "randomizePlayerSize"), v);
+		OptionManagerV2::toggleOption(fmt::format("{}"_spr, "randomizePlayerSize"), v);
+	});
+	listenForSettingChanges<bool>("randomizePlayerMirror", [](const bool v) {
+		if (randomizePlayerMirror == v) return;
+		randomizePlayerMirror = v;
+		eclipse::config::set<bool>(fmt::format("{}"_spr, "randomizePlayerMirror"), v);
+		OptionManagerV2::toggleOption(fmt::format("{}"_spr, "randomizePlayerMirror"), v);
+	});
+	listenForSettingChanges<bool>("randomizePlayerGravity", [](const bool v) {
+		if (randomizePlayerGravity == v) return;
+		randomizePlayerGravity = v;
+		eclipse::config::set<bool>(fmt::format("{}"_spr, "randomizePlayerGravity"), v);
+		OptionManagerV2::toggleOption(fmt::format("{}"_spr, "randomizePlayerGravity"), v);
+	});
+	listenForSettingChanges<bool>("dontRandomizeInitialGamemode", [](const bool v) {
+		if (dontRandomizeInitialGamemode == v) return;
+		dontRandomizeInitialGamemode = v;
+		eclipse::config::set<bool>(fmt::format("{}"_spr, "dontRandomizeInitialGamemode"), v);
+		OptionManagerV2::toggleOption(fmt::format("{}"_spr, "dontRandomizeInitialGamemode"), v);
+	});
+	listenForSettingChanges<bool>("dontRandomizePlayerTwoWhenEnteringDual", [](const bool v) {
+		if (dontRandomizePlayerTwoWhenEnteringDual == v) return;
+		dontRandomizePlayerTwoWhenEnteringDual = v;
+		eclipse::config::set<bool>(fmt::format("{}"_spr, "dontRandomizePlayerTwoWhenEnteringDual"), v);
+		OptionManagerV2::toggleOption(fmt::format("{}"_spr, "dontRandomizePlayerTwoWhenEnteringDual"), v);
+	});
 
 	if (Loader::get()->isModLoaded("cubicstudios.horriblemenu")) {
 		constexpr auto category = "RandomGamemodeEverywhere";
@@ -106,12 +144,12 @@ $on_game(Loaded) {
 		);
 
 		auto const randomizePlayerMirrorOption = OptionV2(
-			"randomizePlayerMirror"_spr, "Randomize Player Gravity", "Randomize player gravity when randomizing gamemodes.",
+			"randomizePlayerMirror"_spr, "Randomize Player Mirror", "Randomize player mirror when randomizing gamemodes.",
 			category, SillyTier::Medium, randomizePlayerMirror
 		);
 
 		auto const randomizePlayerGravityOption = OptionV2(
-			"randomizePlayerGravity"_spr, "Randomize Player Mirror", "Randomize player mirror when randomizing gamemodes.",
+			"randomizePlayerGravity"_spr, "Randomize Player Gravity", "Randomize player gravity when randomizing gamemodes.",
 			category, SillyTier::Medium, randomizePlayerGravity
 		);
 
@@ -125,14 +163,46 @@ $on_game(Loaded) {
 			category, SillyTier::Medium, dontRandomizePlayerTwoWhenEnteringDual
 		);
 
-		horrible::listenForHorribleOptionChanges("enabled"_spr, [](HorribleOptionSave data) { if (enabled != data.enabled) Mod::get()->setSettingValue<bool>("enabled", data.enabled); });
-		horrible::listenForHorribleOptionChanges("forceFreeMode"_spr, [](HorribleOptionSave data) { if (forceFreeMode != data.enabled) Mod::get()->setSettingValue<bool>("forceFreeMode", data.enabled); });
-		horrible::listenForHorribleOptionChanges("dontEnableInEditor"_spr, [](HorribleOptionSave data) { if (dontEnableInEditor != data.enabled) Mod::get()->setSettingValue<bool>("dontEnableInEditor", data.enabled); });
-		horrible::listenForHorribleOptionChanges("randomizePlayerSize"_spr, [](HorribleOptionSave data) { if (randomizePlayerSize != data.enabled) Mod::get()->setSettingValue<bool>("randomizePlayerSize", data.enabled); });
-		horrible::listenForHorribleOptionChanges("randomizePlayerMirror"_spr, [](HorribleOptionSave data) { if (randomizePlayerMirror != data.enabled) Mod::get()->setSettingValue<bool>("randomizePlayerMirror", data.enabled); });
-		horrible::listenForHorribleOptionChanges("randomizePlayerGravity"_spr, [](HorribleOptionSave data) { if (randomizePlayerGravity != data.enabled) Mod::get()->setSettingValue<bool>("randomizePlayerGravity", data.enabled); });
-		horrible::listenForHorribleOptionChanges("dontRandomizeInitialGamemode"_spr, [](HorribleOptionSave data) { if (dontRandomizeInitialGamemode != data.enabled) Mod::get()->setSettingValue<bool>("dontRandomizeInitialGamemode", data.enabled); });
-		horrible::listenForHorribleOptionChanges("dontRandomizePlayerTwoWhenEnteringDual"_spr, [](HorribleOptionSave data) { if (dontRandomizePlayerTwoWhenEnteringDual != data.enabled) Mod::get()->setSettingValue<bool>("dontRandomizePlayerTwoWhenEnteringDual", data.enabled); });
+		horrible::listenForHorribleOptionChanges("enabled"_spr, [](HorribleOptionSave data) {
+			if (enabled == data.enabled) return;
+			Mod::get()->setSettingValue<bool>("enabled", data.enabled);
+			eclipse::config::set<bool>(fmt::format("{}"_spr, "enabled"), v);
+		});
+		horrible::listenForHorribleOptionChanges("forceFreeMode"_spr, [](HorribleOptionSave data) {
+			if (forceFreeMode == data.enabled) return;
+			Mod::get()->setSettingValue<bool>("forceFreeMode", data.enabled);
+			eclipse::config::set<bool>(fmt::format("{}"_spr, "forceFreeMode"), v);
+		});
+		horrible::listenForHorribleOptionChanges("dontEnableInEditor"_spr, [](HorribleOptionSave data) {
+			if (dontEnableInEditor == data.enabled) return;
+			Mod::get()->setSettingValue<bool>("dontEnableInEditor", data.enabled);
+			eclipse::config::set<bool>(fmt::format("{}"_spr, "dontEnableInEditor"), v);
+		});
+		horrible::listenForHorribleOptionChanges("randomizePlayerSize"_spr, [](HorribleOptionSave data) {
+			if (randomizePlayerSize == data.enabled) return;
+			Mod::get()->setSettingValue<bool>("randomizePlayerSize", data.enabled);
+			eclipse::config::set<bool>(fmt::format("{}"_spr, "randomizePlayerSize"), v);
+		});
+		horrible::listenForHorribleOptionChanges("randomizePlayerMirror"_spr, [](HorribleOptionSave data) {
+			if (randomizePlayerMirror == data.enabled) return;
+			Mod::get()->setSettingValue<bool>("randomizePlayerMirror", data.enabled);
+			eclipse::config::set<bool>(fmt::format("{}"_spr, "randomizePlayerMirror"), v);
+		});
+		horrible::listenForHorribleOptionChanges("randomizePlayerGravity"_spr, [](HorribleOptionSave data) {
+			if (randomizePlayerGravity == data.enabled) return;
+			Mod::get()->setSettingValue<bool>("randomizePlayerGravity", data.enabled);
+			eclipse::config::set<bool>(fmt::format("{}"_spr, "randomizePlayerGravity"), v);
+		});
+		horrible::listenForHorribleOptionChanges("dontRandomizeInitialGamemode"_spr, [](HorribleOptionSave data) {
+			if (dontRandomizeInitialGamemode == data.enabled) return;
+			Mod::get()->setSettingValue<bool>("dontRandomizeInitialGamemode", data.enabled);
+			eclipse::config::set<bool>(fmt::format("{}"_spr, "dontRandomizeInitialGamemode"), v);
+		});
+		horrible::listenForHorribleOptionChanges("dontRandomizePlayerTwoWhenEnteringDual"_spr, [](HorribleOptionSave data) {
+			if (dontRandomizePlayerTwoWhenEnteringDual == data.enabled) return;
+			Mod::get()->setSettingValue<bool>("dontRandomizePlayerTwoWhenEnteringDual", data.enabled);
+			eclipse::config::set<bool>(fmt::format("{}"_spr, "dontRandomizePlayerTwoWhenEnteringDual"), v);
+		});
 
 		OptionManagerV2::registerOption(enabledOption);
 		OptionManagerV2::registerOption(forceFreeModeOption);
