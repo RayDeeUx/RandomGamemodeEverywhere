@@ -166,42 +166,42 @@ $on_game(Loaded) {
 		horrible::listenForHorribleOptionChanges("enabled"_spr, [](HorribleOptionSave data) {
 			if (enabled == data.enabled) return;
 			Mod::get()->setSettingValue<bool>("enabled", data.enabled);
-			eclipse::config::set<bool>(fmt::format("{}"_spr, "enabled"), v);
+			eclipse::config::set<bool>(fmt::format("{}"_spr, "enabled"), data.enabled);
 		});
 		horrible::listenForHorribleOptionChanges("forceFreeMode"_spr, [](HorribleOptionSave data) {
 			if (forceFreeMode == data.enabled) return;
 			Mod::get()->setSettingValue<bool>("forceFreeMode", data.enabled);
-			eclipse::config::set<bool>(fmt::format("{}"_spr, "forceFreeMode"), v);
+			eclipse::config::set<bool>(fmt::format("{}"_spr, "forceFreeMode"), data.enabled);
 		});
 		horrible::listenForHorribleOptionChanges("dontEnableInEditor"_spr, [](HorribleOptionSave data) {
 			if (dontEnableInEditor == data.enabled) return;
 			Mod::get()->setSettingValue<bool>("dontEnableInEditor", data.enabled);
-			eclipse::config::set<bool>(fmt::format("{}"_spr, "dontEnableInEditor"), v);
+			eclipse::config::set<bool>(fmt::format("{}"_spr, "dontEnableInEditor"), data.enabled);
 		});
 		horrible::listenForHorribleOptionChanges("randomizePlayerSize"_spr, [](HorribleOptionSave data) {
 			if (randomizePlayerSize == data.enabled) return;
 			Mod::get()->setSettingValue<bool>("randomizePlayerSize", data.enabled);
-			eclipse::config::set<bool>(fmt::format("{}"_spr, "randomizePlayerSize"), v);
+			eclipse::config::set<bool>(fmt::format("{}"_spr, "randomizePlayerSize"), data.enabled);
 		});
 		horrible::listenForHorribleOptionChanges("randomizePlayerMirror"_spr, [](HorribleOptionSave data) {
 			if (randomizePlayerMirror == data.enabled) return;
 			Mod::get()->setSettingValue<bool>("randomizePlayerMirror", data.enabled);
-			eclipse::config::set<bool>(fmt::format("{}"_spr, "randomizePlayerMirror"), v);
+			eclipse::config::set<bool>(fmt::format("{}"_spr, "randomizePlayerMirror"), data.enabled);
 		});
 		horrible::listenForHorribleOptionChanges("randomizePlayerGravity"_spr, [](HorribleOptionSave data) {
 			if (randomizePlayerGravity == data.enabled) return;
 			Mod::get()->setSettingValue<bool>("randomizePlayerGravity", data.enabled);
-			eclipse::config::set<bool>(fmt::format("{}"_spr, "randomizePlayerGravity"), v);
+			eclipse::config::set<bool>(fmt::format("{}"_spr, "randomizePlayerGravity"), data.enabled);
 		});
 		horrible::listenForHorribleOptionChanges("dontRandomizeInitialGamemode"_spr, [](HorribleOptionSave data) {
 			if (dontRandomizeInitialGamemode == data.enabled) return;
 			Mod::get()->setSettingValue<bool>("dontRandomizeInitialGamemode", data.enabled);
-			eclipse::config::set<bool>(fmt::format("{}"_spr, "dontRandomizeInitialGamemode"), v);
+			eclipse::config::set<bool>(fmt::format("{}"_spr, "dontRandomizeInitialGamemode"), data.enabled);
 		});
 		horrible::listenForHorribleOptionChanges("dontRandomizePlayerTwoWhenEnteringDual"_spr, [](HorribleOptionSave data) {
 			if (dontRandomizePlayerTwoWhenEnteringDual == data.enabled) return;
 			Mod::get()->setSettingValue<bool>("dontRandomizePlayerTwoWhenEnteringDual", data.enabled);
-			eclipse::config::set<bool>(fmt::format("{}"_spr, "dontRandomizePlayerTwoWhenEnteringDual"), v);
+			eclipse::config::set<bool>(fmt::format("{}"_spr, "dontRandomizePlayerTwoWhenEnteringDual"), data.enabled);
 		});
 
 		OptionManagerV2::registerOption(enabledOption);
