@@ -1,4 +1,6 @@
 # RandomGamemodeEverywhere Changelog
+## v0.0.1-beta.5
+- Minor refactors.
 ## v0.0.1-beta.4
 - Added [Horrible Menu](mod:cubicstudios.horriblemenu) integration, due to popular demand from [Horrible Menu](mod:cubicstudios.horriblemenu)'s (unnecessarily persistent) userbase.
 - Added [Eclipse Menu](mod:eclipse.eclipse-menu) integration.

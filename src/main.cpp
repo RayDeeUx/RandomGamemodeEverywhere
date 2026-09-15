@@ -213,7 +213,7 @@ $on_game(Loaded) {
 	}
 
 	OptionsAPI::addPreLevelSetting<bool>(
-		"Enabled", "enabled"_spr,
+		"Random Gamemodes Everywhere", "enabled"_spr,
 		[](GJGameLevel*) { Mod::get()->setSettingValue<bool>("enabled", !enabled); },
 		[](GJGameLevel*) { return enabled; },
 		"<cl>(From RandomGamemodeEverywhere)</c>\nEnables the RandomGamemodeEverywhere mod."
@@ -269,7 +269,7 @@ $on_game(Loaded) {
 	);
 
 	OptionsAPI::addMidLevelSetting<bool>(
-		"Enabled", "enabled"_spr,
+		"Random Gamemodes Everywhere", "enabled"_spr,
 		[](GJBaseGameLayer*) { Mod::get()->setSettingValue<bool>("enabled", !enabled); },
 		[](GJBaseGameLayer*) { return enabled; },
 		"<cl>(From RandomGamemodeEverywhere)</c>\nEnables the RandomGamemodeEverywhere mod."
