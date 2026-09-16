@@ -376,7 +376,7 @@ static bool shouldPassThrough(PlayerObject* thePlayer, GJBaseGameLayer* theGJBGL
 		if (randomizePlayerMirror && shouldRandomize) theGJBGL->toggleFlipped(static_cast<bool>(getRandom(1)), static_cast<bool>(getRandom(1)));
 		if (randomizePlayerGravity && shouldRandomize) theGJBGL->flipGravity(thePlayer, static_cast<bool>(getRandom(1)), static_cast<bool>(getRandom(1)));
 		if (randomizePlayerSize && shouldRandomize) thePlayer->togglePlayerScale(static_cast<bool>(getRandom(1)), static_cast<bool>(getRandom(1)));
-		if (forceFreeMode) theGJBGL->m_gameState.m_unkBool8 = true;
+		if (forceFreeMode) theGJBGL->m_gameState.m_isFreeMode = true;
 		else if (theGJBGL->m_gameState.m_lastActivatedPortal1 && mode != GameObjectType::CubePortal && mode != GameObjectType::RobotPortal) theGJBGL->animateInDualGroundNew(theGJBGL->m_gameState.m_lastActivatedPortal1, theGJBGL->getGroundHeight(thePlayer, static_cast<int>(mode)), false, .5f);
 	}
 
@@ -448,10 +448,10 @@ class $modify(MyGJBaseGameLayer, GJBaseGameLayer) {
 
 	void toggleDualMode(GameObject* object, bool dual, PlayerObject* player, bool noEffects) {
 		if (dontRandomizePlayerTwoWhenEnteringDual) forcePassThrough = true;
-		if (forceFreeMode) m_gameState.m_unkBool8 = true;
+		if (forceFreeMode) m_gameState.m_isFreeMode = true;
 		GJBaseGameLayer::toggleDualMode(object, dual, player, noEffects);
 		if (dontRandomizePlayerTwoWhenEnteringDual) forcePassThrough = false;
-		if (forceFreeMode) m_gameState.m_unkBool8 = false;
+		if (forceFreeMode) m_gameState.m_isFreeMode = false;
 	}
 };
 
