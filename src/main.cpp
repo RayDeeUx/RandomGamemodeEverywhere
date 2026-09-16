@@ -4,9 +4,9 @@
 #include <random>
 
 #define ECLIPSE_MODULES_HPP
-#include <eclipse.eclipse-menu/include/eclipse.hpp>
-#include <ninxout.options_api/include/API.hpp>
-#include <horrible/OptionalAPI.hpp>
+#include "eclipsemenu/eclipse.hpp"
+#include "optionsapi/API.hpp"
+#include "horriblemenu/OptionalAPI.hpp"
 
 using namespace geode::prelude;
 using namespace horrible;
