@@ -1,4 +1,6 @@
 # RandomGamemodeEverywhere Changelog
+## v0.0.1-beta.6
+- 2.2091 as a game update was a net negative.
 ## v0.0.1-beta.5
 - Minor refactors.
 ## v0.0.1-beta.4

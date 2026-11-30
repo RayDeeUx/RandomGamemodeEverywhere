@@ -1,14 +1,14 @@
 {
-	"geode": "5.10.1",
+	"geode": "6.0.0",
 	"gd": {
-		"win": "2.2081",
-		"mac": "2.2081",
-		"ios": "2.2081",
-		"android": "2.2081"
+		"win": "2.2091",
+		"mac": "2.2091",
+		"ios": "2.2091",
+		"android": "2.2091"
 	},
 	"id": "raydeeux.randomgamemodeeverywhere",
 	"name": "RandomGamemodeEverywhere",
-	"version": "v0.0.1-beta.5",
+	"version": "v0.0.1-beta.6",
 	"repository": "https://codeberg.org/RayDeeUx/RandomGamemodeEverywhere/tree/v5",
 	"developers": ["RayDeeUx", "TheBearodactyl"],
 	"description": "Randomize gamemodes everywhere! Based on gimmicks pioneered by GD Quasar and popularized by KUKAA.",

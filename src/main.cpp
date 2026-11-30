@@ -8,8 +8,8 @@
 #include "optionsapi/API.hpp"
 #include "horriblemenu/OptionalAPI.hpp"
 
+using namespace cs::brkd::horrible;
 using namespace geode::prelude;
-using namespace horrible;
 using namespace eclipse;
 
 bool isRandomizingPlayerOne = false;
@@ -161,55 +161,55 @@ $on_game(Loaded) {
 			category, SillyTier::Medium, dontRandomizePlayerTwoWhenEnteringDual
 		);
 
-		horrible::listenForHorribleOptionChanges("enabled"_spr, [](HorribleOptionSave data) {
+		cs::brkd::horrible::listenForHorribleOptionChanges("enabled"_spr, [](hm::api::OptionSave data) {
 			if (enabled == data.enabled) return;
 			Mod::get()->setSettingValue<bool>("enabled", data.enabled);
 			eclipse::config::set<bool>(fmt::format("{}"_spr, "enabled"), data.enabled);
 		});
-		horrible::listenForHorribleOptionChanges("forceFreeMode"_spr, [](HorribleOptionSave data) {
+		cs::brkd::horrible::listenForHorribleOptionChanges("forceFreeMode"_spr, [](hm::api::OptionSave data) {
 			if (forceFreeMode == data.enabled) return;
 			Mod::get()->setSettingValue<bool>("forceFreeMode", data.enabled);
 			eclipse::config::set<bool>(fmt::format("{}"_spr, "forceFreeMode"), data.enabled);
 		});
-		horrible::listenForHorribleOptionChanges("dontEnableInEditor"_spr, [](HorribleOptionSave data) {
+		cs::brkd::horrible::listenForHorribleOptionChanges("dontEnableInEditor"_spr, [](hm::api::OptionSave data) {
 			if (dontEnableInEditor == data.enabled) return;
 			Mod::get()->setSettingValue<bool>("dontEnableInEditor", data.enabled);
 			eclipse::config::set<bool>(fmt::format("{}"_spr, "dontEnableInEditor"), data.enabled);
 		});
-		horrible::listenForHorribleOptionChanges("randomizePlayerSize"_spr, [](HorribleOptionSave data) {
+		cs::brkd::horrible::listenForHorribleOptionChanges("randomizePlayerSize"_spr, [](hm::api::OptionSave data) {
 			if (randomizePlayerSize == data.enabled) return;
 			Mod::get()->setSettingValue<bool>("randomizePlayerSize", data.enabled);
 			eclipse::config::set<bool>(fmt::format("{}"_spr, "randomizePlayerSize"), data.enabled);
 		});
-		horrible::listenForHorribleOptionChanges("randomizePlayerMirror"_spr, [](HorribleOptionSave data) {
+		cs::brkd::horrible::listenForHorribleOptionChanges("randomizePlayerMirror"_spr, [](hm::api::OptionSave data) {
 			if (randomizePlayerMirror == data.enabled) return;
 			Mod::get()->setSettingValue<bool>("randomizePlayerMirror", data.enabled);
 			eclipse::config::set<bool>(fmt::format("{}"_spr, "randomizePlayerMirror"), data.enabled);
 		});
-		horrible::listenForHorribleOptionChanges("randomizePlayerGravity"_spr, [](HorribleOptionSave data) {
+		cs::brkd::horrible::listenForHorribleOptionChanges("randomizePlayerGravity"_spr, [](hm::api::OptionSave data) {
 			if (randomizePlayerGravity == data.enabled) return;
 			Mod::get()->setSettingValue<bool>("randomizePlayerGravity", data.enabled);
 			eclipse::config::set<bool>(fmt::format("{}"_spr, "randomizePlayerGravity"), data.enabled);
 		});
-		horrible::listenForHorribleOptionChanges("dontRandomizeInitialGamemode"_spr, [](HorribleOptionSave data) {
+		cs::brkd::horrible::listenForHorribleOptionChanges("dontRandomizeInitialGamemode"_spr, [](hm::api::OptionSave data) {
 			if (dontRandomizeInitialGamemode == data.enabled) return;
 			Mod::get()->setSettingValue<bool>("dontRandomizeInitialGamemode", data.enabled);
 			eclipse::config::set<bool>(fmt::format("{}"_spr, "dontRandomizeInitialGamemode"), data.enabled);
 		});
-		horrible::listenForHorribleOptionChanges("dontRandomizePlayerTwoWhenEnteringDual"_spr, [](HorribleOptionSave data) {
+		cs::brkd::horrible::listenForHorribleOptionChanges("dontRandomizePlayerTwoWhenEnteringDual"_spr, [](hm::api::OptionSave data) {
 			if (dontRandomizePlayerTwoWhenEnteringDual == data.enabled) return;
 			Mod::get()->setSettingValue<bool>("dontRandomizePlayerTwoWhenEnteringDual", data.enabled);
 			eclipse::config::set<bool>(fmt::format("{}"_spr, "dontRandomizePlayerTwoWhenEnteringDual"), data.enabled);
 		});
 
-		OptionManagerV2::registerOption(enabledOption);
-		OptionManagerV2::registerOption(forceFreeModeOption);
-		OptionManagerV2::registerOption(dontEnableInEditorOption);
-		OptionManagerV2::registerOption(randomizePlayerSizeOption);
-		OptionManagerV2::registerOption(randomizePlayerMirrorOption);
-		OptionManagerV2::registerOption(randomizePlayerGravityOption);
-		OptionManagerV2::registerOption(dontRandomizeInitialGamemodeOption);
-		OptionManagerV2::registerOption(dontRandomizePlayerTwoWhenEnteringDualOption);
+		(void) OptionManagerV2::registerOption(enabledOption);
+		(void) OptionManagerV2::registerOption(forceFreeModeOption);
+		(void) OptionManagerV2::registerOption(dontEnableInEditorOption);
+		(void) OptionManagerV2::registerOption(randomizePlayerSizeOption);
+		(void) OptionManagerV2::registerOption(randomizePlayerMirrorOption);
+		(void) OptionManagerV2::registerOption(randomizePlayerGravityOption);
+		(void) OptionManagerV2::registerOption(dontRandomizeInitialGamemodeOption);
+		(void) OptionManagerV2::registerOption(dontRandomizePlayerTwoWhenEnteringDualOption);
 	}
 
 	OptionsAPI::addPreLevelSetting<bool>(
@@ -434,9 +434,9 @@ class $modify(MyGJBaseGameLayer, GJBaseGameLayer) {
 		if (dontRandomizeInitialGamemode) forcePassThrough = false;
 	}
 
-	void loadStartPosObject() {
+	void loadStartPosObject(StartPosObject* sp) {
 		if (dontRandomizeInitialGamemode) forcePassThrough = true;
-		GJBaseGameLayer::loadStartPosObject();
+		GJBaseGameLayer::loadStartPosObject(sp);
 		if (dontRandomizeInitialGamemode) forcePassThrough = false;
 	}
 
